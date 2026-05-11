@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details Hub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="app-header small-header">
+        <div class="header-container">
+            <h1 class="app-title">Movie Search Hub</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="details-section">
+            <div class="details-container-wrapper">
+                
+                <button id="backBtn" class="back-btn" aria-label="Go back to search">
+                    ← Back to Search
+                </button>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="state-container">
+                    <div class="spinner"></div>
+                    <p class="state-message">Loading movie details...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="state-container error-box hidden">
+                    <div class="state-icon error-icon">⚠️</div>
+                    <h3 class="state-title">Oops!</h3>
+                    <p id="errorMessage" class="state-message">Could not load movie details.</p>
+                </div>
+
+                <!-- Detailed Card Presentation -->
+                <div id="detailsCard" class="details-card hidden">
+                    
+                    <div class="details-poster-wrapper">
+                        <img id="dPoster" src="" alt="Movie Poster" class="details-poster">
+                    </div>
+                    
+                    <div class="details-info">
+                        <div class="details-header">
+                            <h2 id="dTitle" class="details-title">Loading...</h2>
+                            <span id="dRating" class="details-rating">⭐ N/A</span>
+                        </div>
+                        
+                        <div class="details-meta-row">
+                            <span id="dYear" class="meta-pill"></span>
+                            <span id="dRated" class="meta-pill"></span>
+                            <span id="dRuntime" class="meta-pill"></span>
+                        </div>
+                        
+                        <div id="dGenre" class="details-genres">
+                            <!-- Injected dynamically -->
+                        </div>
+                        
+                        <div class="details-plot">
+                            <h3>Plot Overview</h3>
+                            <p id="dPlot"></p>
+                        </div>
+
+                        <div class="details-cast">
+                            <h3>Cast & Crew</h3>
+                            <p><strong>Director:</strong> <span id="dDirector"></span></p>
+                            <p><strong>Writers:</strong> <span id="dWriters"></span></p>
+                            <p><strong>Actors:</strong> <span id="dActors"></span></p>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Movie Search Hub. Professional Developer Portfolio Project.</p>
+        </div>
+    </footer>
+
+    <script src="details.js"></script>
+</body>
+</html>
